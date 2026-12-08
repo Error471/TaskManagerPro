@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>TaskManagerPro</RootNamespace>
+    <AssemblyName>TaskManagerPro</AssemblyName>
+    <!-- FileDescription del ejecutable -->
+    <AssemblyTitle>Administrador de tareas programadas de Windows</AssemblyTitle>
+    <Description>Administrador de tareas programadas de Windows</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Icons\TaskManagerPro.ico</ApplicationIcon>
+    <Platforms>x64;AnyCPU</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- Recursos y ensamblados en un único EXE al publicar (ver scripts/publish.ps1) -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishTrimmed>false</PublishTrimmed>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <UseWindowsForms>false</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TaskManagerPro.Core\TaskManagerPro.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Identidad visual oficial: copias idénticas de ..\..\TaskManagerPro-Icons, incrustadas en el ensamblado -->
+  <ItemGroup>
+    <Resource Include="Assets\Icons\TaskManagerPro.ico" />
+    <Resource Include="Assets\Icons\TaskManagerPro-Dark.ico" />
+    <Resource Include="Assets\Icons\TaskManagerPro-Light.ico" />
+    <Resource Include="Assets\Icons\TaskManagerPro.png" />
+    <Resource Include="Assets\Icons\TaskManagerPro-Dark.png" />
+    <Resource Include="Assets\Icons\TaskManagerPro-Light.png" />
+  </ItemGroup>
+
+</Project>

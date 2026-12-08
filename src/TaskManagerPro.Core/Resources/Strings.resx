@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Textos de la interfaz en español de España (idioma neutro del ensamblado).
+  Para añadir una traducción, cree Strings.<cultura>.resx (p. ej. Strings.en.resx) con las mismas claves
+  y añada la cultura a SatelliteResourceLanguages en Directory.Build.props.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="State_Unknown" xml:space="preserve"><value>Desconocido</value></data>
+  <data name="State_Disabled" xml:space="preserve"><value>Deshabilitada</value></data>
+  <data name="State_Queued" xml:space="preserve"><value>En cola</value></data>
+  <data name="State_Ready" xml:space="preserve"><value>Lista</value></data>
+  <data name="State_Running" xml:space="preserve"><value>En ejecución</value></data>
+
+  <data name="Origin_Unknown" xml:space="preserve"><value>Sin clasificar</value></data>
+  <data name="Origin_Custom" xml:space="preserve"><value>Personalizada</value></data>
+  <data name="Origin_Microsoft" xml:space="preserve"><value>Microsoft y Windows</value></data>
+  <data name="Origin_ThirdParty" xml:space="preserve"><value>Aplicación de terceros</value></data>
+
+  <data name="Category_All" xml:space="preserve"><value>Todas las tareas</value></data>
+  <data name="Category_Custom" xml:space="preserve"><value>Tareas personalizadas</value></data>
+  <data name="Category_Microsoft" xml:space="preserve"><value>Microsoft y Windows</value></data>
+  <data name="Category_ThirdParty" xml:space="preserve"><value>Aplicaciones de terceros</value></data>
+  <data name="Category_Unclassified" xml:space="preserve"><value>Sin clasificar</value></data>
+  <data name="Category_Hidden" xml:space="preserve"><value>Tareas ocultas</value></data>
+
+  <data name="Status_Any" xml:space="preserve"><value>Cualquier estado</value></data>
+  <data name="Status_Enabled" xml:space="preserve"><value>Habilitadas</value></data>
+  <data name="Status_Disabled" xml:space="preserve"><value>Deshabilitadas</value></data>
+  <data name="Status_Running" xml:space="preserve"><value>En ejecución</value></data>
+  <data name="Status_Ready" xml:space="preserve"><value>Preparadas</value></data>
+  <data name="Status_Queued" xml:space="preserve"><value>En cola</value></data>
+  <data name="Status_WithErrors" xml:space="preserve"><value>Con errores</value></data>
+  <data name="Status_NeverRun" xml:space="preserve"><value>Nunca ejecutadas</value></data>
+
+  <data name="NextRun_None" xml:space="preserve"><value>Sin próxima ejecución</value></data>
+  <data name="NextRun_Disabled" xml:space="preserve"><value>Tarea deshabilitada</value></data>
+  <data name="NextRun_NoSchedule" xml:space="preserve"><value>Sin programación temporal</value></data>
+  <data name="LastRun_Never" xml:space="preserve"><value>Nunca</value></data>
+
+  <data name="Notify_Enabled" xml:space="preserve"><value>Tarea habilitada correctamente: {0}</value></data>
+  <data name="Notify_Disabled" xml:space="preserve"><value>Tarea deshabilitada correctamente: {0}</value></data>
+  <data name="Notify_RunRequested" xml:space="preserve"><value>Solicitud de ejecución enviada: {0}</value></data>
+  <data name="Notify_Stopped" xml:space="preserve"><value>Tarea detenida: {0}</value></data>
+  <data name="Notify_Created" xml:space="preserve"><value>Nueva tarea creada: {0}</value></data>
+  <data name="Notify_Deleted" xml:space="preserve"><value>Tarea eliminada: {0}</value></data>
+  <data name="Notify_Refreshed" xml:space="preserve"><value>Listado actualizado</value></data>
+  <data name="Notify_NoPermission" xml:space="preserve"><value>No se dispone de permisos suficientes</value></data>
+  <data name="Notify_Protected" xml:space="preserve"><value>Operación bloqueada: la tarea está protegida</value></data>
+</root>

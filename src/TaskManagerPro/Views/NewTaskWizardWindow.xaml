@@ -1,0 +1,401 @@
+﻿<ui:FluentWindow
+    x:Class="TaskManagerPro.Views.NewTaskWizardWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="Nueva tarea"
+    Width="1000" Height="760" MinWidth="820" MinHeight="560"
+    WindowStartupLocation="CenterOwner"
+    ExtendsContentIntoTitleBar="True"
+    Background="{DynamicResource App.CanvasBrush}"
+    ShowInTaskbar="False"
+    FontFamily="{StaticResource AppFont}">
+    <ui:FluentWindow.Resources>
+        <Style x:Key="StepIndicator" TargetType="Border">
+            <Setter Property="Width" Value="3" />
+            <Setter Property="Height" Value="18" />
+            <Setter Property="CornerRadius" Value="2" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        </Style>
+        <Style x:Key="StepButton" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+            <Setter Property="Appearance" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="8,8" />
+            <Setter Property="Margin" Value="0,0,0,2" />
+        </Style>
+        <Style x:Key="FormBox" TargetType="ui:TextBox" BasedOn="{StaticResource {x:Type ui:TextBox}}">
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style x:Key="NumberBox" TargetType="ui:TextBox" BasedOn="{StaticResource {x:Type ui:TextBox}}">
+            <Setter Property="Width" Value="100" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="ClearButtonEnabled" Value="False" />
+        </Style>
+    </ui:FluentWindow.Resources>
+
+    <Grid Background="{DynamicResource App.CanvasBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Title="Nueva tarea programada" ShowMinimize="False" ShowMaximize="False" />
+
+        <Grid Grid.Row="1" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== Lista de pasos ===== -->
+            <StackPanel Margin="12,8,8,12">
+                <ui:Button Style="{StaticResource StepButton}" Command="{Binding GoToStepCommand}" CommandParameter="1">
+                    <Grid>
+                        <Border Style="{StaticResource StepIndicator}" Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=1}" />
+                        <TextBlock Margin="12,0,0,0" Text="1. Información general" />
+                    </Grid>
+                </ui:Button>
+                <ui:Button Style="{StaticResource StepButton}" Command="{Binding GoToStepCommand}" CommandParameter="2">
+                    <Grid>
+                        <Border Style="{StaticResource StepIndicator}" Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=2}" />
+                        <TextBlock Margin="12,0,0,0" Text="2. Desencadenadores" />
+                    </Grid>
+                </ui:Button>
+                <ui:Button Style="{StaticResource StepButton}" Command="{Binding GoToStepCommand}" CommandParameter="3">
+                    <Grid>
+                        <Border Style="{StaticResource StepIndicator}" Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=3}" />
+                        <TextBlock Margin="12,0,0,0" Text="3. Acción" />
+                    </Grid>
+                </ui:Button>
+                <ui:Button Style="{StaticResource StepButton}" Command="{Binding GoToStepCommand}" CommandParameter="4">
+                    <Grid>
+                        <Border Style="{StaticResource StepIndicator}" Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=4}" />
+                        <TextBlock Margin="12,0,0,0" Text="4. Condiciones" />
+                    </Grid>
+                </ui:Button>
+                <ui:Button Style="{StaticResource StepButton}" Command="{Binding GoToStepCommand}" CommandParameter="5">
+                    <Grid>
+                        <Border Style="{StaticResource StepIndicator}" Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=5}" />
+                        <TextBlock Margin="12,0,0,0" Text="5. Configuración avanzada" />
+                    </Grid>
+                </ui:Button>
+                <ui:Button Style="{StaticResource StepButton}" Command="{Binding GoToStepCommand}" CommandParameter="6">
+                    <Grid>
+                        <Border Style="{StaticResource StepIndicator}" Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=6}" />
+                        <TextBlock Margin="12,0,0,0" Text="6. Resumen" />
+                    </Grid>
+                </ui:Button>
+                <TextBlock Style="{StaticResource TertiaryText}" TextWrapping="Wrap" Margin="8,16,8,0"
+                           Text="Puede volver a cualquier paso anterior haciendo clic sobre él. La tarea no se crea hasta pulsar «Crear tarea» en el resumen." />
+            </StackPanel>
+
+            <Border Grid.Column="1" Margin="0,8,16,12" Style="{StaticResource Surface}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{Binding StepHeader}" Style="{StaticResource CardTitle}" Margin="20,16,20,8" />
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="20,0,20,16">
+                        <Grid>
+                            <!-- ===== Paso 1: General ===== -->
+                            <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=1}">
+                                <TextBlock Text="Nombre *" Style="{StaticResource FieldLabel}" />
+                                <ui:TextBox Style="{StaticResource FormBox}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                            PlaceholderText="Nombre de la tarea" MaxLength="200" AutomationProperties.Name="Nombre" />
+                                <TextBlock Text="Descripción" Style="{StaticResource FieldLabel}" />
+                                <ui:TextBox Style="{StaticResource FormBox}" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                                            PlaceholderText="Descripción opcional" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60"
+                                            AutomationProperties.Name="Descripción" />
+                                <TextBlock Text="Carpeta del Programador de tareas" Style="{StaticResource FieldLabel}" />
+                                <ComboBox IsEditable="True" ItemsSource="{Binding Folders}" Text="{Binding Folder, UpdateSourceTrigger=LostFocus}"
+                                          Margin="0,0,0,4" AutomationProperties.Name="Carpeta" />
+                                <TextBlock Style="{StaticResource TertiaryText}" Margin="0,0,0,12" TextWrapping="Wrap"
+                                           Text="Puede elegir una carpeta existente o escribir una nueva (por ejemplo, \MisTareas). Las carpetas nuevas se crean al registrar la tarea." />
+
+                                <TextBlock Text="Opciones de seguridad" Style="{StaticResource FieldLabel}" />
+                                <RadioButton GroupName="Logon" Margin="0,0,0,6" Content="Ejecutar solo cuando el usuario haya iniciado sesión"
+                                             IsChecked="{Binding LogonMode, Converter={StaticResource EqualsConverter}, ConverterParameter=InteractiveOnly}" />
+                                <RadioButton GroupName="Logon" Margin="0,0,0,6" Content="Ejecutar tanto si el usuario inició sesión como si no (requiere la contraseña)"
+                                             IsChecked="{Binding LogonMode, Converter={StaticResource EqualsConverter}, ConverterParameter=Password}" />
+                                <RadioButton GroupName="Logon" Margin="0,0,0,6" Content="Ejecutar tanto si el usuario inició sesión como si no, sin almacenar la contraseña (sin acceso a recursos de red)"
+                                             IsChecked="{Binding LogonMode, Converter={StaticResource EqualsConverter}, ConverterParameter=S4U}" />
+                                <RadioButton GroupName="Logon" Margin="0,0,0,12" Content="Ejecutar con la cuenta SYSTEM"
+                                             IsChecked="{Binding LogonMode, Converter={StaticResource EqualsConverter}, ConverterParameter=System}" />
+
+                                <TextBlock Text="Usuario" Style="{StaticResource FieldLabel}" />
+                                <ui:TextBox Style="{StaticResource FormBox}" Text="{Binding UserId, UpdateSourceTrigger=PropertyChanged}"
+                                            IsEnabled="{Binding UserEditable}" PlaceholderText="DOMINIO\usuario" AutomationProperties.Name="Usuario" />
+                                <CheckBox Content="Ejecutar con los privilegios más altos" IsChecked="{Binding RunWithHighestPrivileges}" />
+                                <TextBlock Style="{StaticResource TertiaryText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                           Text="La contraseña, si se necesita, se solicita de forma segura al crear la tarea y se entrega directamente a Windows. Task Manager Pro nunca la guarda ni la registra." />
+                            </StackPanel>
+
+                            <!-- ===== Paso 2: Desencadenadores ===== -->
+                            <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=2}">
+                                <TextBlock Text="Desencadenadores añadidos" Style="{StaticResource FieldLabel}" />
+                                <TextBlock Text="Todavía no hay desencadenadores. Configure uno abajo y pulse «Añadir desencadenador»."
+                                           Style="{StaticResource TertiaryText}" Margin="0,0,0,8"
+                                           Visibility="{Binding Triggers.Count, Converter={StaticResource EqualsToVisibility}, ConverterParameter=0}" />
+                                <ItemsControl ItemsSource="{Binding Triggers}" Margin="0,0,0,12" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="6" Padding="10,6" Margin="0,0,0,4"
+                                                    Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <ui:SymbolIcon Symbol="Clock24" Margin="0,0,8,0" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Description}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                                    <ui:Button Grid.Column="2" Icon="{ui:SymbolIcon Delete24}" ToolTip="Quitar desencadenador"
+                                                               AutomationProperties.Name="Quitar desencadenador"
+                                                               Command="{Binding DataContext.RemoveTriggerCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                               CommandParameter="{Binding}" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <Separator Margin="0,0,0,12" />
+                                <TextBlock Text="Nuevo desencadenador" Style="{StaticResource CardTitle}" Margin="0,0,0,8" />
+                                <TextBlock Text="Tipo" Style="{StaticResource FieldLabel}" />
+                                <ComboBox ItemsSource="{Binding TriggerKinds}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding TrigKind}" Width="280" HorizontalAlignment="Left" Margin="0,0,0,12" />
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12" Visibility="{Binding ShowStartDate, Converter={StaticResource BoolToVisibility}}">
+                                    <StackPanel Margin="0,0,16,0">
+                                        <TextBlock Text="Fecha de inicio" Style="{StaticResource FieldLabel}" />
+                                        <DatePicker SelectedDate="{Binding TrigStartDate}" Width="180" SelectedDateFormat="Short" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Hora (HH:mm)" Style="{StaticResource FieldLabel}" />
+                                        <ui:TextBox Style="{StaticResource NumberBox}" Text="{Binding TrigStartTime, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12" Visibility="{Binding ShowDaily, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="Repetir cada" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <ui:TextBox Style="{StaticResource NumberBox}" Text="{Binding TrigDaysInterval, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="días" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,12" Visibility="{Binding ShowWeekly, Converter={StaticResource BoolToVisibility}}">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="Repetir cada" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        <ui:TextBox Style="{StaticResource NumberBox}" Text="{Binding TrigWeeksInterval, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBlock Text="semanas, los días:" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                    <ItemsControl ItemsSource="{Binding WeekDays}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Content="{Binding Label}" IsChecked="{Binding IsSelected}" Margin="0,0,12,4" MinWidth="110" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,12" Visibility="{Binding ShowMonthly, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="Días del mes" Style="{StaticResource FieldLabel}" />
+                                    <ItemsControl ItemsSource="{Binding MonthDays}" Focusable="False" Margin="0,0,0,8">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Content="{Binding Label}" IsChecked="{Binding IsSelected}" Margin="0,0,4,4" MinWidth="64" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="Meses (si no marca ninguno, todos)" Style="{StaticResource FieldLabel}" />
+                                    <ItemsControl ItemsSource="{Binding Months}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox Content="{Binding Label}" IsChecked="{Binding IsSelected}" Margin="0,0,4,4" MinWidth="80" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,12" Visibility="{Binding ShowLogonUser, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="Usuario (vacío = cualquier usuario)" Style="{StaticResource FieldLabel}" />
+                                    <ui:TextBox Text="{Binding TrigLogonUser, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="DOMINIO\usuario" Width="320" HorizontalAlignment="Left" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12" Visibility="{Binding ShowDelay, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="Retrasar la ejecución" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <ui:TextBox Style="{StaticResource NumberBox}" Text="{Binding TrigDelayMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="minutos (0 = sin retraso)" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </StackPanel>
+
+                                <CheckBox Content="Repetir la tarea" IsChecked="{Binding TrigRepeat}" Margin="0,0,0,8"
+                                          Visibility="{Binding ShowRepeatToggle, Converter={StaticResource BoolToVisibility}}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12" Visibility="{Binding ShowRepeatOptions, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="Cada" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <ComboBox ItemsSource="{Binding RepeatIntervals}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                              SelectedValue="{Binding TrigRepeatMinutes}" Width="150" />
+                                    <TextBlock Text="durante" VerticalAlignment="Center" Margin="12,0,8,0" />
+                                    <ComboBox ItemsSource="{Binding RepeatDurations}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                              SelectedValue="{Binding TrigRepeatDurationMinutes}" Width="170" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12" Visibility="{Binding ShowEnd, Converter={StaticResource BoolToVisibility}}">
+                                    <CheckBox Content="Expira el" IsChecked="{Binding TrigHasEnd}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <DatePicker SelectedDate="{Binding TrigEndDate}" Width="180"
+                                                Visibility="{Binding ShowEndDate, Converter={StaticResource BoolToVisibility}}" />
+                                </StackPanel>
+
+                                <CheckBox Content="Desencadenador habilitado" IsChecked="{Binding TrigEnabled}" Margin="0,0,0,12" />
+                                <ui:Button Icon="{ui:SymbolIcon Add24}" Content="Añadir desencadenador" Appearance="Secondary"
+                                           Command="{Binding AddTriggerCommand}" />
+                            </StackPanel>
+
+                            <!-- ===== Paso 3: Acción ===== -->
+                            <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=3}">
+                                <TextBlock Text="Tipo de acción" Style="{StaticResource FieldLabel}" />
+                                <ComboBox ItemsSource="{Binding ActionKinds}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding ActionKind}" Width="320" HorizontalAlignment="Left" Margin="0,0,0,12" />
+
+                                <TextBlock Text="{Binding TargetLabel}" Style="{StaticResource FieldLabel}" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ui:TextBox Text="{Binding TargetPath, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Ruta completa del archivo"
+                                                AutomationProperties.Name="Programa o script" />
+                                    <ui:Button Grid.Column="1" Margin="8,0,0,0" Icon="{ui:SymbolIcon FolderOpen24}" Content="Examinar…"
+                                               Command="{Binding BrowseTargetCommand}" />
+                                </Grid>
+
+                                <StackPanel Visibility="{Binding ShowInterpreter, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{Binding InterpreterLabel}" Style="{StaticResource FieldLabel}" />
+                                    <Grid Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <ComboBox IsEditable="True" ItemsSource="{Binding Interpreters}"
+                                                  Text="{Binding InterpreterPath, UpdateSourceTrigger=LostFocus}" AutomationProperties.Name="Intérprete" />
+                                        <ui:Button Grid.Column="1" Margin="8,0,0,0" Icon="{ui:SymbolIcon FolderOpen24}" Content="Examinar…"
+                                                   Command="{Binding BrowseInterpreterCommand}" />
+                                    </Grid>
+                                    <TextBlock Text="{Binding InterpreterHint}" Style="{StaticResource TertiaryText}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                                </StackPanel>
+
+                                <TextBlock Text="Argumentos" Style="{StaticResource FieldLabel}" />
+                                <ui:TextBox Style="{StaticResource FormBox}" Text="{Binding Arguments, UpdateSourceTrigger=PropertyChanged}"
+                                            PlaceholderText="Opcional" FontFamily="{StaticResource MonoFont}" AutomationProperties.Name="Argumentos" />
+
+                                <TextBlock Text="Directorio de trabajo" Style="{StaticResource FieldLabel}" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ui:TextBox Text="{Binding WorkingDirectory, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Opcional (recomendado para scripts)"
+                                                AutomationProperties.Name="Directorio de trabajo" />
+                                    <ui:Button Grid.Column="1" Margin="8,0,0,0" Icon="{ui:SymbolIcon FolderOpen24}" Content="Examinar…"
+                                               Command="{Binding BrowseWorkingDirectoryCommand}" />
+                                </Grid>
+
+                                <TextBlock Text="Comando que se registrará" Style="{StaticResource FieldLabel}" />
+                                <TextBox Text="{Binding CommandPreview, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MinHeight="56"
+                                         FontFamily="{StaticResource MonoFont}" FontSize="12" AutomationProperties.Name="Vista previa del comando" />
+                            </StackPanel>
+
+                            <!-- ===== Paso 4: Condiciones ===== -->
+                            <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=4}">
+                                <TextBlock Text="Energía" Style="{StaticResource FieldLabel}" />
+                                <CheckBox Content="Iniciar la tarea solo si el equipo está conectado a la corriente alterna" IsChecked="{Binding OnlyOnAcPower}" Margin="0,0,0,6" />
+                                <CheckBox Content="Detener si el equipo pasa a usar la batería" IsChecked="{Binding StopOnBattery}" Margin="24,0,0,6"
+                                          IsEnabled="{Binding OnlyOnAcPower}" />
+                                <CheckBox Content="Reactivar el equipo para ejecutar esta tarea" IsChecked="{Binding WakeToRun}" Margin="0,0,0,16" />
+
+                                <TextBlock Text="Red" Style="{StaticResource FieldLabel}" />
+                                <CheckBox Content="Iniciar solo si hay una conexión de red disponible" IsChecked="{Binding RequireNetwork}" Margin="0,0,0,16" />
+
+                                <TextBlock Text="Inactividad" Style="{StaticResource FieldLabel}" />
+                                <CheckBox Content="Iniciar la tarea solo si el equipo está inactivo" IsChecked="{Binding RunOnlyIfIdle}" Margin="0,0,0,6" />
+                                <StackPanel Orientation="Horizontal" Margin="24,0,0,0" IsEnabled="{Binding RunOnlyIfIdle}">
+                                    <TextBlock Text="Durante" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <ui:TextBox Style="{StaticResource NumberBox}" Text="{Binding IdleMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="minutos" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- ===== Paso 5: Configuración ===== -->
+                            <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=5}">
+                                <TextBlock Text="Reintentos si la tarea falla" Style="{StaticResource FieldLabel}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                    <TextBlock Text="Reintentar" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <ui:TextBox Style="{StaticResource NumberBox}" Text="{Binding RestartCount, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="veces, cada" VerticalAlignment="Center" Margin="8,0,8,0" />
+                                    <ui:TextBox Style="{StaticResource NumberBox}" Text="{Binding RestartIntervalMinutes, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="minutos (0 veces = sin reintentos)" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </StackPanel>
+
+                                <TextBlock Text="Detener la tarea si se ejecuta durante más de" Style="{StaticResource FieldLabel}" />
+                                <ComboBox ItemsSource="{Binding ExecutionLimits}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding ExecutionLimitMinutes}" Width="260" HorizontalAlignment="Left" Margin="0,0,0,16" />
+
+                                <TextBlock Text="Si la tarea ya se está ejecutando" Style="{StaticResource FieldLabel}" />
+                                <ComboBox ItemsSource="{Binding InstancePolicies}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding InstancesPolicy}" Width="360" HorizontalAlignment="Left" Margin="0,0,0,16" />
+
+                                <CheckBox Content="Ejecutar la tarea lo antes posible si se omitió un inicio programado" IsChecked="{Binding StartWhenAvailable}" Margin="0,0,0,6" />
+                                <CheckBox Content="Permitir que la tarea se ejecute a petición" IsChecked="{Binding AllowDemandStart}" Margin="0,0,0,6" />
+                                <CheckBox Content="Crear la tarea habilitada" IsChecked="{Binding EnabledInitially}" />
+                            </StackPanel>
+
+                            <!-- ===== Paso 6: Resumen ===== -->
+                            <StackPanel Visibility="{Binding CurrentStep, Converter={StaticResource EqualsToVisibility}, ConverterParameter=6}">
+                                <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8"
+                                           Text="Revise la configuración. Al pulsar «Crear tarea» se registrará en el Programador de tareas de Windows y se comprobará que se ha creado correctamente." />
+                                <TextBox Text="{Binding Summary, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" FontFamily="{StaticResource MonoFont}"
+                                         FontSize="12" MinHeight="300" AutomationProperties.Name="Resumen" />
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ===== Pie: errores y navegación ===== -->
+        <Grid Grid.Row="2" Margin="16,0,16,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ui:InfoBar IsOpen="{Binding ErrorText, Converter={StaticResource NotEmptyToBool}}" IsClosable="False" Severity="Error"
+                        Title="Revise los datos" Message="{Binding ErrorText}" Margin="0,0,0,8" />
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <ui:ProgressRing IsIndeterminate="True" Width="20" Height="20" Margin="0,0,12,0"
+                                 Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" />
+                <ui:Button Content="Cancelar" Command="{Binding CancelCommand}" Margin="0,0,8,0" MinWidth="100" IsCancel="True" />
+                <ui:Button Content="Atrás" Icon="{ui:SymbolIcon ArrowLeft24}" Command="{Binding BackCommand}" Margin="0,0,8,0" MinWidth="100"
+                           IsEnabled="{Binding IsFirstStep, Converter={StaticResource InverseBool}}" />
+                <ui:Button Content="Siguiente" Icon="{ui:SymbolIcon ArrowRight24}" Command="{Binding NextCommand}" MinWidth="120" Appearance="Primary"
+                           IsDefault="True"
+                           Visibility="{Binding IsLastStep, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}" />
+                <ui:Button Content="Crear tarea" Icon="{ui:SymbolIcon Checkmark24}" Command="{Binding CreateCommand}" MinWidth="120" Appearance="Primary"
+                           IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}"
+                           Visibility="{Binding IsLastStep, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

@@ -1,0 +1,24 @@
+# SDK portable de .NET instalado localmente por scripts/build.ps1
+.dotnet/
+
+# Resultados de compilación
+bin/
+obj/
+artifacts/
+TestResults/
+*.trx
+
+# Ejecutable publicado (se genera con scripts/publish.ps1)
+releases/*
+!releases/.gitkeep
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+.idea/
+
+# Temporales
+*.tmp
+*.log

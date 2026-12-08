@@ -1,0 +1,182 @@
+﻿<UserControl
+    x:Class="TaskManagerPro.Views.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="24,16,24,24" MaxWidth="900" HorizontalAlignment="Stretch">
+            <TextBlock Text="Configuración" Style="{StaticResource SectionTitle}" Margin="0,0,0,4" />
+            <TextBlock Text="Los cambios se aplican y se guardan inmediatamente." Style="{StaticResource SecondaryText}" Margin="0,0,0,16" />
+
+            <!-- ===== Apariencia ===== -->
+            <Border Style="{StaticResource Surface}" Margin="0,0,0,12">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="PaintBrush24" Margin="0,0,8,0" />
+                        <TextBlock Text="Apariencia" Style="{StaticResource CardTitle}" />
+                    </StackPanel>
+
+                    <TextBlock Text="Tema" Style="{StaticResource FieldLabel}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <RadioButton Content="Según el sistema" GroupName="Theme" Margin="0,0,16,0"
+                                     IsChecked="{Binding Theme, Converter={StaticResource EqualsConverter}, ConverterParameter=System}" />
+                        <RadioButton Content="Claro" GroupName="Theme" Margin="0,0,16,0"
+                                     IsChecked="{Binding Theme, Converter={StaticResource EqualsConverter}, ConverterParameter=Light}" />
+                        <RadioButton Content="Oscuro" GroupName="Theme"
+                                     IsChecked="{Binding Theme, Converter={StaticResource EqualsConverter}, ConverterParameter=Dark}" />
+                    </StackPanel>
+
+                    <TextBlock Text="Tamaño del texto" Style="{StaticResource FieldLabel}" />
+                    <Grid Margin="0,0,0,12" MaxWidth="420" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="320" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Minimum="0.9" Maximum="1.3" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                                Value="{Binding FontScale}" AutomationProperties.Name="Tamaño del texto" />
+                        <TextBlock Grid.Column="1" Text="{Binding FontScaleText}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    </Grid>
+
+                    <TextBlock Text="Densidad del listado" Style="{StaticResource FieldLabel}" />
+                    <ComboBox ItemsSource="{Binding DensityOptions}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                              SelectedValue="{Binding Density}" Width="240" HorizontalAlignment="Left" Margin="0,0,0,12" />
+
+                    <ui:ToggleSwitch Content="Mostrar tarjetas de estadísticas" IsChecked="{Binding ShowStatistics}" Margin="0,0,0,8" />
+                    <ui:ToggleSwitch Content="Mostrar panel lateral" IsChecked="{Binding ShowSidebar}" />
+                </StackPanel>
+            </Border>
+
+            <!-- ===== Actualización ===== -->
+            <Border Style="{StaticResource Surface}" Margin="0,0,0,12">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="ArrowSync24" Margin="0,0,8,0" />
+                        <TextBlock Text="Actualización" Style="{StaticResource CardTitle}" />
+                    </StackPanel>
+                    <ui:ToggleSwitch Content="Actualización automática" IsChecked="{Binding AutoRefreshEnabled}" Margin="0,0,0,8" />
+                    <TextBlock Text="Intervalo" Style="{StaticResource FieldLabel}" />
+                    <ComboBox ItemsSource="{Binding RefreshOptions}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                              SelectedValue="{Binding AutoRefreshSeconds}" Width="240" HorizontalAlignment="Left" Margin="0,0,0,12" />
+                    <ui:ToggleSwitch Content="Mostrar la hora de la última actualización" IsChecked="{Binding ShowLastUpdate}" />
+                    <TextBlock Style="{StaticResource TertiaryText}" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Text="La actualización automática nunca se superpone con otra actualización ni con operaciones en curso. Puede actualizar manualmente en cualquier momento con F5." />
+                </StackPanel>
+            </Border>
+
+            <!-- ===== Tareas ===== -->
+            <Border Style="{StaticResource Surface}" Margin="0,0,0,12">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="TaskListLtr24" Margin="0,0,8,0" />
+                        <TextBlock Text="Tareas" Style="{StaticResource CardTitle}" />
+                    </StackPanel>
+
+                    <TextBlock Text="Categoría predeterminada al iniciar" Style="{StaticResource FieldLabel}" />
+                    <ComboBox ItemsSource="{Binding CategoryOptions}" DisplayMemberPath="Label" SelectedValuePath="Value"
+                              SelectedValue="{Binding DefaultCategory}" Width="240" HorizontalAlignment="Left" Margin="0,0,0,12" />
+
+                    <ui:ToggleSwitch Content="Mostrar tareas ocultas en las categorías" IsChecked="{Binding ShowHiddenTasks}" Margin="0,0,0,8" />
+                    <ui:ToggleSwitch Content="Pedir confirmación para ejecutar y deshabilitar tareas" IsChecked="{Binding ConfirmSensitiveOperations}" Margin="0,0,0,16" />
+
+                    <Border CornerRadius="6" Padding="12" BorderThickness="1"
+                            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                            Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                        <StackPanel>
+                            <ui:ToggleSwitch Content="Proteger las tareas de Microsoft y de Windows" IsChecked="{Binding SystemProtectionEnabled}" />
+                            <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Text="Con la protección activada, las tareas del sistema solo se pueden consultar: no se pueden habilitar, deshabilitar, ejecutar, detener ni eliminar. Se recomienda mantenerla activada." />
+                            <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                       Text="Advertencia: la protección está desactivada. Modificar tareas del sistema puede afectar a la estabilidad y la seguridad de Windows."
+                                       Visibility="{Binding SystemProtectionEnabled, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <TextBlock VerticalAlignment="Center" Style="{StaticResource SecondaryText}">
+                            <Run Text="Tareas marcadas manualmente como personalizadas:" />
+                            <Run Text="{Binding CustomMarkedCount, Mode=OneWay}" FontWeight="SemiBold" />
+                        </TextBlock>
+                        <ui:Button Content="Quitar todas las marcas" Margin="12,0,0,0" Command="{Binding ClearCustomMarksCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== Reglas de clasificación ===== -->
+            <Border Style="{StaticResource Surface}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Tag24" Margin="0,0,8,0" />
+                            <TextBlock Text="Reglas de clasificación" Style="{StaticResource CardTitle}" />
+                        </StackPanel>
+                        <ui:Button HorizontalAlignment="Right" Icon="{ui:SymbolIcon Add24}" Content="Añadir regla" Command="{Binding AddRuleCommand}" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,12"
+                               Text="Las reglas se evalúan en orden antes de la clasificación automática. Admiten comodines (* y ?). Ejemplo: carpeta \MisScripts* → Personalizada. La clasificación nunca anula la protección de tareas del sistema." />
+                    <TextBlock Text="No hay reglas definidas." Style="{StaticResource TertiaryText}"
+                               Visibility="{Binding Rules.Count, Converter={StaticResource EqualsToVisibility}, ConverterParameter=0}" />
+                    <ItemsControl ItemsSource="{Binding Rules}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" ToolTip="Regla activa"
+                                              AutomationProperties.Name="Regla activa" />
+                                    <ComboBox Grid.Column="1" Margin="4,0,8,0"
+                                              ItemsSource="{Binding DataContext.RuleFieldOptions, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Field}"
+                                              AutomationProperties.Name="Campo" />
+                                    <ui:TextBox Grid.Column="2" Text="{Binding Pattern, UpdateSourceTrigger=LostFocus}" PlaceholderText="Patrón (admite * y ?)"
+                                                AutomationProperties.Name="Patrón" />
+                                    <ComboBox Grid.Column="3" Margin="8,0,8,0"
+                                              ItemsSource="{Binding DataContext.OriginOptions, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Origin}"
+                                              AutomationProperties.Name="Clasificar como" />
+                                    <ui:Button Grid.Column="4" Icon="{ui:SymbolIcon Delete24}" ToolTip="Eliminar regla"
+                                               AutomationProperties.Name="Eliminar regla"
+                                               Command="{Binding DataContext.RemoveRuleCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                               CommandParameter="{Binding}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ===== General ===== -->
+            <Border Style="{StaticResource Surface}" Margin="0,0,0,12">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="Settings24" Margin="0,0,8,0" />
+                        <TextBlock Text="General" Style="{StaticResource CardTitle}" />
+                    </StackPanel>
+                    <ui:ToggleSwitch Content="Recordar tamaño y posición de la ventana" IsChecked="{Binding RememberWindow}" Margin="0,0,0,8" />
+                    <ui:ToggleSwitch Content="Recordar filtros y búsqueda" IsChecked="{Binding RememberFilters}" Margin="0,0,0,8" />
+                    <ui:ToggleSwitch Content="Recordar la ordenación" IsChecked="{Binding RememberSort}" Margin="0,0,0,8" />
+                    <ui:ToggleSwitch Content="Recordar columnas visibles, anchos y orden" IsChecked="{Binding RememberColumns}" Margin="0,0,0,16" />
+
+                    <TextBlock Text="Archivo de configuración" Style="{StaticResource FieldLabel}" />
+                    <TextBlock Text="{Binding SettingsPath}" FontFamily="{StaticResource MonoFont}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <TextBlock Text="Registros de diagnóstico" Style="{StaticResource FieldLabel}" />
+                    <TextBlock Text="{Binding LogsPath}" FontFamily="{StaticResource MonoFont}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                    <WrapPanel>
+                        <ui:Button Icon="{ui:SymbolIcon FolderOpen24}" Content="Abrir carpeta de configuración" Margin="0,0,8,8"
+                                   Command="{Binding OpenSettingsFolderCommand}" />
+                        <ui:Button Icon="{ui:SymbolIcon DocumentText24}" Content="Abrir carpeta de registros" Margin="0,0,8,8"
+                                   Command="{Binding OpenLogsFolderCommand}" />
+                        <ui:Button Icon="{ui:SymbolIcon ArrowReset24}" Content="Restablecer preferencias" Margin="0,0,8,8"
+                                   Appearance="Danger" Command="{Binding ResetPreferencesCommand}" />
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource TertiaryText}" TextWrapping="Wrap" Margin="0,4,0,0"
+                               Text="Task Manager Pro no se inicia con Windows, no se queda en la bandeja del sistema y no instala servicios. Al cerrar la ventana la aplicación finaliza por completo; las tareas en ejecución continúan bajo el control del Programador de tareas." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

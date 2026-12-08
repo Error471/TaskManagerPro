@@ -1,0 +1,25 @@
+﻿<Project>
+  <!--
+    Información de versión centralizada. La interfaz lee estos valores de los
+    atributos del ensamblado (ver AppInfo.cs), de modo que el EXE y la pantalla
+    "Acerca de" nunca muestran versiones distintas.
+  -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>Task Manager Pro</Product>
+    <Company>Task Manager Pro</Company>
+    <Copyright>© 2026 Task Manager Pro</Copyright>
+    <NeutralLanguage>es-ES</NeutralLanguage>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>
